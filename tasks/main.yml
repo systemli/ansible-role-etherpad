@@ -53,6 +53,14 @@
   notify: Restart etherpad-lite
   no_log: true
 
+- name: Install plugins
+  ansible.builtin.command:
+    cmd: "pnpm run plugins install {{ etherpad_plugins | join(' ') }}"
+    chdir: "{{ etherpad_path }}"
+  become: true
+  become_user: "{{ etherpad_user }}"
+  notify: Restart etherpad-lite
+
 - name: Import mysql tasks
   ansible.builtin.import_tasks: mysql.yml
   when: etherpad_db_type == "mysql"
